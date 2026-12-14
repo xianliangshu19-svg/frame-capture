@@ -6,8 +6,8 @@ if (!(Test-Path -LiteralPath $csc)) {
 if (!(Test-Path -LiteralPath $csc)) { throw '.NET Framework C# compiler not found.' }
 Push-Location $PSScriptRoot
 try {
-    $sources = @(Get-ChildItem -LiteralPath src -Filter '*.cs' | ForEach-Object { $_.FullName })
-    & $csc /nologo /target:winexe /platform:anycpu /optimize+ /unsafe+ /codepage:65001 /r:System.Drawing.dll /r:System.Windows.Forms.dll /win32icon:src/Frame.ico /win32manifest:src/Frame.manifest /out:Frame.exe @sources
+   $sources = @(Get-ChildItem -LiteralPath . -Filter '*.cs' | Where-Object { $_.Name -ne 'Geometry.cs' } | ForEach-Object { $_.FullName })
+ & $csc /nologo /target:winexe /platform:anycpu /optimize+ /unsafe+ /codepage:65001 /r:System.Drawing.dll /r:System.Windows.Forms.dll /win32icon:Frame.ico /win32manifest:Frame.manifest /out:Frame.exe @sources
     if ($LASTEXITCODE -ne 0) { throw "Build failed ($LASTEXITCODE)." }
     Write-Host 'Built Frame.exe'
 } finally { Pop-Location }
