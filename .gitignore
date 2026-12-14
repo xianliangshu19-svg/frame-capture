@@ -1,0 +1,6 @@
+*.exe
+*.pdb
+*.mp4
+bin/
+obj/
+.vs/
